@@ -1,0 +1,3 @@
+Sliding Window, Recursion, and Graph Traversal Algorithms
+Breadth-First Search (BFS) uses a queue to explore nodes level by level and finds the shortest path in unweighted graphs. Depth-First Search (DFS) uses recursion or a stack to explore branches deeply before backtracking.
+Sliding window techniques optimize subarray and substring problems from O(n^2) brute force down to O(n) linear time by maintaining dynamic left and right pointers.

@@ -1,0 +1,3 @@
+Binary Search Trees and Tries in Computer Science
+A Binary Search Tree (BST) organizes data hierarchically so that searching, insertion, and deletion operate in O(log n) average time. In-order traversal of a BST yields elements in sorted ascending order.
+A Trie, also called a prefix tree, stores strings character by character. Unlike hash tables, a Trie enables fast O(L) prefix lookups, making it the backbone of autocomplete systems and spell checkers.
