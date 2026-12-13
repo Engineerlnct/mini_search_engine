@@ -1,9 +1,11 @@
-import re
 import csv
 import io
-from docx import Document
+import re
+
 import openpyxl
+from docx import Document
 from pypdf import PdfReader
+
 
 STOP_WORDS = {
     "a",
