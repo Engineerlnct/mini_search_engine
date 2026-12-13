@@ -2,7 +2,7 @@
 
 A fast, in-memory document search engine built from scratch in Python using a **Prefix Trie** for real-time autocomplete and an **Inverted Index** with **TF-IDF ranking** for relevant document retrieval.
 
-🔗 **Live Demo:** `[Paste Your Streamlit App URL Here]`
+🔗 **Live Demo:** [](https://trie-search-engine.streamlit.app/)
 
 ## ✨ Features
 - **O(L) Prefix Autocomplete:** Custom Trie data structure ranks prefix completions by term frequency in real time.
