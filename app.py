@@ -5,6 +5,8 @@ import streamlit as st
 from engine.index import SearchIndex
 from engine.trie import AutocompleteTrie
 from engine.parser import tokenize
+from engine.parser import extract_text, tokenize
+
 
 st.set_page_config(
     page_title="Mini Document Search Engine", page_icon="🔍", layout="wide"
@@ -48,19 +50,19 @@ index, trie = load_engine()
 with st.sidebar:
     st.header("📂 Document Corpus")
     uploaded_files = st.file_uploader(
-        "Upload additional files (.txt, .md, .py)",
-        type=["txt", "md", "py"],
+        "Upload files (TXT, MD, PY, PDF, DOCX, CSV, XLSX)",
+        type=["txt", "md", "py", "pdf", "docx", "csv", "xlsx"],
         accept_multiple_files=True,
     )
 
-    if uploaded_files:
-        for uploaded_file in uploaded_files:
-            if uploaded_file.name not in index.documents:
-                content = uploaded_file.read().decode("utf-8", errors="ignore")
-                tokens = index.add_document(uploaded_file.name, content)
-                for token in tokens:
-                    trie.insert(token)
-        st.success(f"Indexed {len(uploaded_files)} uploaded file(s)!")
+if uploaded_files:
+    for uploaded_file in uploaded_files:
+        if uploaded_file.name not in index.documents:
+            content = extract_text(uploaded_file.name, uploaded_file.read())
+            tokens = index.add_document(uploaded_file.name, content)
+            for token in tokens:
+                trie.insert(token)
+    st.success(f"Indexed {len(uploaded_files)} uploaded file(s)!")
 
     st.divider()
     st.subheader("📊 Engine Metrics")
