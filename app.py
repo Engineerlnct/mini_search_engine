@@ -107,9 +107,7 @@ with search_col:
         label_visibility="collapsed",
     )
 with clear_col:
-    if st.button("Clear", use_container_width=True):
-        set_query("")
-        st.rerun()
+    st.button("Clear", on_click=set_query, args=("",), use_container_width=True)
 
 # --- Interactive Trie Autocomplete Buttons ---
 if query.strip():
